@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Duty</title>
+<link rel="stylesheet" href="volunteer_dashboard.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">Duty Assignment</div>
+  <button class="logout-btn" onclick="back()">Back</button>
+</div>
+
+<div class="main-content">
+
+  <div class="risk-card risk-medium">
+    <div class="risk-title">Current Duty</div>
+    <p><b>Location:</b> River Bank Area</p>
+    <p><b>Time:</b> Tomorrow 8 AM</p>
+
+    <button class="profile-btn" onclick="alert('Duty Accepted')">Accept</button>
+    <button class="profile-btn" onclick="alert('Duty Rejected')">Reject</button>
+  </div>
+
+  <div class="risk-card">
+    <div class="risk-title">Upcoming Schedule</div>
+    <ul>
+      <li>Relief Camp – Feb 20</li>
+      <li>Medical Support – Feb 23</li>
+    </ul>
+  </div>
+
+  <div class="risk-card">
+    <div class="risk-title">Instructions & Guidelines</div>
+    <ul>
+      <li>Carry ID card</li>
+      <li>Follow official instructions</li>
+      <li>Ensure personal safety</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+function back(){ window.location.href="volunteer_dashboard.html"; }
+</script>
+
+</body>
+</html>

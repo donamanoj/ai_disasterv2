@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Volunteer Dashboard</title>
+
+  <!-- Mobile support -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="volunteer_dashboard.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="logo">Volunteer Dashboard</div>
+
+    <div class="top-actions">
+      <!-- type="button" prevents any accidental form behavior -->
+      <button type="button" class="profile-btn" onclick="go('volunteer_profile.html')">
+        Profile
+      </button>
+      <button type="button" class="logout-btn" onclick="logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="welcome-card">
+      <h1>Welcome, <span id="volName"></span></h1>
+      <p class="welcome-sub">Disaster Relief Volunteer Portal</p>
+    </div>
+
+    <div class="dashboard-container">
+      <div class="box" onclick="go('volunteer_profile.html')">Profile</div>
+      <div class="box" onclick="go('volunteer_alerts.html')">Alerts</div>
+      <div class="box" onclick="go('volunteer_duty.html')">Duty</div>
+    </div>
+
+  </main>
+
+  <!-- SCRIPT -->
+  <script>
+    document.getElementById("volName").innerText =
+      localStorage.getItem("volunteerName") || "Volunteer";
+
+    function go(page) {
+      window.location.href = page;
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "../homepage/index.html";
+    }
+  </script>
+
+</body>
+</html>

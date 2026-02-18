@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Volunteer Profile</title>
+<link rel="stylesheet" href="volunteer_dashboard.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">Profile</div>
+  <button class="logout-btn" onclick="back()">Back</button>
+</div>
+
+<div class="main-content">
+
+  <div class="risk-card risk-low">
+    <div class="risk-header">
+      <div class="risk-title">Volunteer Details</div>
+    </div>
+
+    <div class="risk-row"><b>Name:</b> <span id="name"></span></div>
+    <div class="risk-row"><b>Phone:</b> <span id="phone"></span></div>
+    <div class="risk-row"><b>Availability:</b> <span id="availability"></span></div>
+  </div>
+
+  <div class="risk-card">
+    <div class="risk-title">Duty History</div>
+    <ul id="history"></ul>
+  </div>
+
+</div>
+
+<script>
+const id = localStorage.getItem("volunteerId");
+
+fetch(`/api/volunteer/${id}`)
+.then(r=>r.json())
+.then(data=>{
+  const v = data.volunteer;
+  document.getElementById("name").innerText = v.name;
+  document.getElementById("phone").innerText = v.phone;
+  document.getElementById("availability").innerText = v.availability;
+
+  const list = document.getElementById("history");
+  if(v.duty_history.length === 0){
+    list.innerHTML = "<li>No previous duties</li>";
+  } else {
+    v.duty_history.forEach(d=>{
+      list.innerHTML += `<li>${d.duty_name} – ${d.status}</li>`;
+    });
+  }
+});
+
+function back(){ window.location.href="volunteer_dashboard.html"; }
+</script>
+
+</body>
+</html>
+
